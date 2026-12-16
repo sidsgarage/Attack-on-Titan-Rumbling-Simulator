@@ -12,6 +12,7 @@ export default function App() {
   const [targetCoords, setTargetCoords] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [hasAwakened, setHasAwakened] = useState(false);
+  const [isTransformed, setIsTransformed] = useState(false);
   const [status, setStatus] = useState('Wall formation dormant in Japan. Select a target country to initiate.');
   const [loading, setLoading] = useState(false);
 
@@ -74,9 +75,10 @@ export default function App() {
 
     const lines = [
       { time: 0, text: 'Hear me, Subjects of Ymir...' },
-      { time: 14000, text: 'My name is Eren Yeager. I am addressing my fellow Subjects of Ymir, speaking to you directly through the power of the Founder.' },
-      { time: 32000, text: 'All the Walls on the island of Paradis have crumbled to the ground, and the legions of Titans buried within have begun their march.' },
-      { time: 50000, text: `The Wall Titans shall trample all earth beyond this island until ${placeName} is flattened.` }
+      { time: 5000, text: 'My name is Eren Yeager. I am addressing my fellow Subjects of Ymir, speaking to you directly through the power of the Founder.' },
+      { time: 12000, text: 'All the Walls on the island of Paradis have crumbled to the ground, and the legions of Titans buried within have begun their march.' },
+      {time:  28000, text: 'My only goal is to protect the lives of the people of Paradis, the island where I was born. Right now, the nations of the world are united in their desire to exterminate my people. They wont be satisfied until every last subject of Ymir is dead. I wont let them have their way.'   },
+      { time: 47000, text: `The Wall Titans shall trample all earth beyond this island until ${placeName} is flattened.` }
     ];
 
     lines.forEach((item) => {
@@ -84,9 +86,16 @@ export default function App() {
       speechTimersRef.current.push(t);
     });
 
+      const transformTimer = setTimeout(() => {
+      setIsTransformed(true);
+      }, 57800);
+
+
+    speechTimersRef.current.push(transformTimer);
     soundEngine.playErenSpeech(() => {
       clearSpeechTimers();
       setIsSpeaking(false);
+      setIsTransformed(true);
       setPathsBanner('');
       setStatus(`The Rumbling is headed towards ${placeName}`);
       if (resumeMarchAfter) {
@@ -259,6 +268,7 @@ export default function App() {
           targetCoords={targetCoords}
           isLandTarget={isLandTarget}
           isSpeaking={isSpeaking}
+          isTransformed={isTransformed}
           cameraMode={cameraMode}
           lightMode={lightMode}
           pathsMode={pathsMode}

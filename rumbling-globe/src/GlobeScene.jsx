@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import ThreeGlobe from 'three-globe';
+import AwakeningBolt from './AwakeningBolt';
+import ParadisHumanEren from './ParadisHumanEren';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { FoundingTitan, ColossalTitan } from './Titans';
@@ -16,6 +18,7 @@ const JAPAN_COORDS = { lat: 36.2048, lng: 138.2529 };
 export default function GlobeScene({
   targetCoords,
   isSpeaking = false,
+  isTransformed = false,
   cameraMode,
   lightMode,
   pathsMode = false,
@@ -37,6 +40,11 @@ export default function GlobeScene({
   const userDraggingRef = useRef(false);
   const [japanVec, setJapanVec] = useState(null);
   const [marchData, setMarchData] = useState(null);
+  const targetVec = useMemo(() => {
+  if (!targetCoords || !globeRef.current) return null;
+  const raw = globeRef.current.getCoords(targetCoords.lat, targetCoords.lng, 0);
+  return new THREE.Vector3(raw.x, raw.y, raw.z);
+}, [targetCoords]);
   const { scene, camera } = useThree();
 
   useEffect(() => {
@@ -222,11 +230,18 @@ export default function GlobeScene({
         <sphereGeometry args={[GLOBE_RADIUS + 0.4, 64, 64]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} side={THREE.FrontSide} />
       </mesh>
-      {japanVec && !marchData && (
-        <DormantJapanWall position={japanVec} pathsMode={pathsMode} isSpeaking={isSpeaking} />
-      )}
-     {marchData && (
+      {targetVec && <TargetPin position={targetVec} />}
+  {japanVec && (!marchData || !isTransformed) && (
+    <DormantJapanWall
+      position={japanVec}
+      pathsMode={pathsMode}
+      isSpeaking={isSpeaking}
+      scoutsActive={scoutsActive}
+    />
+   )}
+      {marchData && isTransformed && (
         <RumblingWave
+
           key={marchData.key}
           startVec={marchData.startVec}
           endVec={marchData.endVec}
@@ -239,6 +254,7 @@ export default function GlobeScene({
           marchSpeed={marchSpeed}
           isHalted={isHalted}
           isSpeaking={isSpeaking}
+          isTransformed={isTransformed}
           scoutsActive={scoutsActive}
           onStatsUpdate={onStatsUpdate}
         />
@@ -247,6 +263,44 @@ export default function GlobeScene({
     </group>
   );
 }
+
+function TargetPin({ position }) {
+  const ringRef = useRef();
+  const quaternion = useMemo(() => {
+    const normal = position.clone().normalize();
+    return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+  }, [position]);
+
+  useFrame(({ clock }) => {
+    if (!ringRef.current) return;
+    const pulse = (clock.getElapsedTime() * 0.85) % 1;
+    const scale = 1 + pulse * 3.4;
+    ringRef.current.scale.set(scale, scale, 1);
+    ringRef.current.material.opacity = (1 - pulse) * 0.9;
+  });
+
+  return (
+    <group position={position} quaternion={quaternion}>
+      {/* Glowing Core Beacon */}
+      <mesh position={[0, 0.45, 0]}>
+        <sphereGeometry args={[1.15, 16, 16]} />
+        <meshBasicMaterial color="#ef4444" />
+      </mesh>
+      {/* Vertical Laser Vector Spire */}
+      <mesh position={[0, 4.5, 0]}>
+        <cylinderGeometry args={[0.12, 0.35, 8, 12]} />
+        <meshBasicMaterial color="#fb923c" transparent opacity={0.65} blending={THREE.AdditiveBlending} depthWrite={false} />
+      </mesh>
+      {/* Expanding Tactical Lock-On Pulse Ring */}
+      <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.35, 0]}>
+        <ringGeometry args={[1.4, 2.0, 32]} />
+        <meshBasicMaterial color="#f97316" transparent opacity={0.85} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+}
+
+
 
 function DormantJapanWall({ position, pathsMode = false, isSpeaking = false, scoutsActive = false }) {
   const ringCount = 26;
@@ -272,22 +326,15 @@ function DormantJapanWall({ position, pathsMode = false, isSpeaking = false, sco
   }, []);
 
   return (
-    <group position={position} quaternion={quaternion}>
-      <pointLight color="#ff5500" intensity={45} distance={35} position={[0, 9, 0]} />
+  <group position={position} quaternion={quaternion}>
+    <group scale={isSpeaking ? 1.38 : 1}>
       <PathsRealm active={pathsMode || isSpeaking} isSpeechDimension={isSpeaking} />
-      <FoundingTitan isMarching={false} />       {scoutsActive && <ScoutSquad active={scoutsActive} />}
-      {wallTitans.map((t, idx) => (
-        <ColossalTitan
-          key={idx}
-          position={[t.x, 0, t.z]}
-          rotation={[0, t.rotY, 0]}
-          phase={t.phase}
-          isMarching={false}
-          scale={0.85}
-        />
-      ))}
     </group>
-  );
+    <ParadisHumanEren scoutsActive={scoutsActive} ScoutSquadComponent={ScoutSquad} />
+  </group>
+);
+
+
 }
 function RumblingWave({
   startVec,
@@ -301,6 +348,7 @@ function RumblingWave({
   marchSpeed = 1,
   isHalted = false,
   isSpeaking = false,
+  isTransformed = false,
   scoutsActive = false,
   onStatsUpdate
 }) {
@@ -489,8 +537,15 @@ function RumblingWave({
       groupRef.current.quaternion.setFromRotationMatrix(rotMatrix);
     }
 
-    const spreadFactor = Math.min(1, t / 0.12);
-    groupRef.current.scale.set(0.55 + spreadFactor * 0.45, 1, 0.55 + spreadFactor * 0.45);
+const transformGrowth = Math.min(1, progressRef.current / 0.045);
+const easeTransform = 1 - Math.pow(1 - transformGrowth, 3);
+const baseScale = 0.08 + easeTransform * 0.92;
+const spreadFactor = Math.min(1, t / 0.12);
+groupRef.current.scale.set(
+  baseScale * (0.55 + spreadFactor * 0.45),
+  baseScale,
+  baseScale * (0.55 + spreadFactor * 0.45)
+);
     ribbonMesh.geometry.setDrawRange(0, Math.floor(t * 100) * 6);
 
     const posAttr = steamPoints.geometry.attributes.position;
@@ -579,6 +634,7 @@ function RumblingWave({
         <PathsRealm active={pathsMode || isSpeaking} isSpeechDimension={isSpeaking} />
         <AllianceBarrage active={!isHalted && !isSpeaking} isLandTarget={isLandTarget} progressRef={progressRef}/>
         {scoutsActive && <ScoutSquad />}
+        <AwakeningBolt active={isTransformed} />
         <FoundingTitan isMarching={!isHalted && !isSpeaking} />
         {phalanxOffsets.map((titan, idx) => (
           <ColossalTitan

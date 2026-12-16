@@ -72,6 +72,6 @@ npm run build
 <img width="1918" height="925" alt="MPAtTF3WE8" src="https://github.com/user-attachments/assets/2f3dbbf2-6742-4a19-9b7c-bcb216c81549" />
 <img width="1905" height="917" alt="0D1JzfF4c6" src="https://github.com/user-attachments/assets/8f48c30e-77c3-44cb-a4cc-b50875b58b02" />
 <img width="1920" height="928" alt="chrome_A5DPRau7nz" src="https://github.com/user-attachments/assets/9469c31d-2d59-4af0-89b5-19525f10ab71" />
-<img width="502" height="345" alt="chrome_BRlOrm2yWo" src="https://github.com/user-attachments/assets/25744ff2-88bc-4338-9b26-e5f3f844f700" />
+
 
 

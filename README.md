@@ -1,6 +1,6 @@
 <img width="1696" height="387" alt="chrome_JXSB9qnYec" src="https://github.com/user-attachments/assets/19291032-ed64-42db-aad6-70fa5dedf77b" />
 <img width="1184" height="426" alt="chrome_No7yuHoR4q" src="https://github.com/user-attachments/assets/1fa2ca1b-95bc-4a7f-babe-31b48480fb90" />
-# The Rumbling — Global Seismic Simulation
+                              The Rumbling — Global Seismic Simulation
 
 An interactive 3D planetary simulation visualizing *The Rumbling* across a real-time WebGL Earth. Built with **React, Three.js, React Three Fiber, three-globe, and GSAP**, the simulation models a multi-row phalanx of Colossal Titans led by the Founding Titan marching from Japan/Paradis along great-circle arcs toward any global target.
 

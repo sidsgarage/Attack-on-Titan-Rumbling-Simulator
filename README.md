@@ -17,9 +17,10 @@ An interactive 3D planetary simulation visualizing *The Rumbling* across a real-
 
 
 <img width="1234" height="495" alt="chrome_J3PnuvfTPI" src="https://github.com/user-attachments/assets/2b3ceeaa-15a8-4027-bc43-cb91f629e897" />
+# 3D earth
 
 <img width="1826" height="698" alt="chrome_ITYuqMq5uL" src="https://github.com/user-attachments/assets/1808916e-ac13-44e1-bf75-0f21eb4679a1" />
-
+# location selcted
 
 
 ---

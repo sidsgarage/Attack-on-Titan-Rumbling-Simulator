@@ -1,9 +1,9 @@
 <img width="1696" height="387" alt="chrome_JXSB9qnYec" src="https://github.com/user-attachments/assets/19291032-ed64-42db-aad6-70fa5dedf77b" />
-<img width="1184" height="426" alt="chrome_No7yuHoR4q" src="https://github.com/user-attachments/assets/1fa2ca1b-95bc-4a7f-babe-31b48480fb90" />
                               The Rumbling — Global Seismic Simulation
 
 An interactive 3D planetary simulation visualizing *The Rumbling* across a real-time WebGL Earth. Built with **React, Three.js, React Three Fiber, three-globe, and GSAP**, the simulation models a multi-row phalanx of Colossal Titans led by the Founding Titan marching from Japan/Paradis along great-circle arcs toward any global target.
 
+<img width="1184" height="426" alt="chrome_No7yuHoR4q" src="https://github.com/user-attachments/assets/1fa2ca1b-95bc-4a7f-babe-31b48480fb90" />
 ---
 
 ## Core Features
@@ -14,6 +14,13 @@ An interactive 3D planetary simulation visualizing *The Rumbling* across a real-
 * **The Coordinate & Paths Dimension:** Toggleable glowing *Paths* pillar and branching golden canopy, plus an automatic nocturnal *Paths* broadcast sequence with synchronized subtitles before the march begins.
 * **Tactical Counter-Measures:** Deploy the **Scout Regiment** (8 articulated Survey Corps figurines with ODM grapple cables and Thunder Spear nape detonations that slow the march) and observe **Global Alliance coastal artillery** fire when approaching landmasses.
 * **Hybrid Audio Engine:** Synchronized MP3 playback (`/audio/eren-speech.mp3` and `/audio/footsteps.mp3`) with automatic Web Audio synthesizer fallbacks and pace-matched playback speed.
+
+
+<img width="1234" height="495" alt="chrome_J3PnuvfTPI" src="https://github.com/user-attachments/assets/2b3ceeaa-15a8-4027-bc43-cb91f629e897" />
+
+<img width="1826" height="698" alt="chrome_ITYuqMq5uL" src="https://github.com/user-attachments/assets/1808916e-ac13-44e1-bf75-0f21eb4679a1" />
+
+
 
 ---
 
